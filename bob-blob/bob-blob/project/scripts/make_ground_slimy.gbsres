@@ -1,0 +1,104 @@
+{
+  "_resourceType": "script",
+  "id": "1a9390c8-b649-4626-9ddb-c5821e3ce89d",
+  "name": "Make ground slimy",
+  "description": "",
+  "variables": {
+    "V0": {
+      "id": "V0",
+      "name": "player_x_parameter",
+      "passByReference": false
+    },
+    "V1": {
+      "id": "V1",
+      "name": "player_y_parameter",
+      "passByReference": false
+    }
+  },
+  "actors": {},
+  "symbol": "script_1",
+  "script": [
+    {
+      "command": "EVENT_VARIABLE_MATH",
+      "args": {
+        "vectorX": "6",
+        "operation": "set",
+        "other": "rnd",
+        "vectorY": "V0",
+        "value": "0",
+        "minValue": "0",
+        "maxValue": 2,
+        "clamp": false
+      },
+      "id": "fcb15c5f-fce1-46d1-89d4-94170897a5c6"
+    },
+    {
+      "command": "EVENT_REPLACE_TILE_XY",
+      "args": {
+        "x": {
+          "type": "variable",
+          "value": "V0"
+        },
+        "y": {
+          "type": "expression",
+          "value": "$V1$ + 1"
+        },
+        "tilesetId": "5f16592f-cb7b-496f-8081-34b640c0dafc",
+        "tileIndex": {
+          "type": "variable",
+          "value": "6"
+        },
+        "__comment": false,
+        "__collapse": true
+      },
+      "id": "21d7de66-85ff-4a19-856b-a537de7cc1c0"
+    },
+    {
+      "command": "EVENT_REPLACE_TILE_XY",
+      "args": {
+        "x": {
+          "type": "expression",
+          "value": "$V0$ + 1"
+        },
+        "y": {
+          "type": "expression",
+          "value": "$V1$ + 1"
+        },
+        "tilesetId": "5f16592f-cb7b-496f-8081-34b640c0dafc",
+        "tileIndex": {
+          "type": "variable",
+          "value": "6"
+        },
+        "__comment": false,
+        "__collapse": true
+      },
+      "id": "46589135-9fed-4319-8d58-4e61180bc9dd"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": [
+          "the slimy ground was at\n$V0$, $V1$"
+        ],
+        "__section": "text",
+        "avatarId": "",
+        "minHeight": 4,
+        "maxHeight": 7,
+        "textX": 1,
+        "textY": 1,
+        "textHeight": 5,
+        "position": "bottom",
+        "clearPrevious": true,
+        "showFrame": "true",
+        "speedIn": -1,
+        "speedOut": -1,
+        "closeWhen": "key",
+        "closeButton": "a",
+        "closeDelayTime": 0.5,
+        "closeDelayFrames": 30,
+        "__comment": true
+      },
+      "id": "917a8589-774c-4717-9324-c46a333eea73"
+    }
+  ]
+}

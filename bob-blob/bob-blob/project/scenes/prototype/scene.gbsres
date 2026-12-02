@@ -11,7 +11,7 @@
   "colorModeOverride": "none",
   "paletteIds": [
     "06ee9ae1-5e39-454f-86cd-d9fbaa1ed396",
-    "",
+    "2967d44c-58d0-41bf-8825-088bc3110145",
     "",
     "",
     "",
@@ -29,7 +29,7 @@
     "",
     ""
   ],
-  "collisions": "002+103+0011+103+0011+103+0011+103+0011+103+0011+10!112+014+00d+103+0011+103+0011+103+0011+103+0011+016+002c+018+0064+",
+  "collisions": "002+103+0011+103+0011+103+0011+103+0011+103+0011+113+014+00d+103+0011+103+0011+103+0011+103+0011+016+002c+018+0028+0f14+0028+",
   "autoFadeSpeed": 1,
   "symbol": "scene_1",
   "x": 80,
@@ -39,9 +39,276 @@
       "command": "EVENT_ACTOR_SET_ANIMATION_SPEED",
       "args": {
         "actorId": "$self$",
-        "speed": 31
+        "speed": 31,
+        "__collapse": true
       },
       "id": "a91ddc89-aaf1-4181-ab65-49a88bba85f3"
+    },
+    {
+      "command": "EVENT_TEXT",
+      "args": {
+        "text": [
+          "this dialog is here so you can\npress start to get a random number"
+        ],
+        "__section": "text",
+        "avatarId": "",
+        "minHeight": 4,
+        "maxHeight": 7,
+        "textX": 1,
+        "textY": 1,
+        "textHeight": 5,
+        "position": "bottom",
+        "clearPrevious": true,
+        "showFrame": "true",
+        "speedIn": -1,
+        "speedOut": -1,
+        "closeWhen": "key",
+        "closeButton": "a",
+        "closeDelayTime": 0.5,
+        "closeDelayFrames": 30
+      },
+      "id": "4f3f50eb-7394-49b5-b61c-506a5673212f"
+    },
+    {
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": true,
+        "__scriptTabs": "press"
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_RNG_SEED",
+            "args": {},
+            "id": "bd3a327a-eb18-4db0-8841-66054dd757dd"
+          }
+        ]
+      },
+      "id": "384f6fc7-6b41-45fb-b51c-1e46c6511a12"
+    },
+    {
+      "command": "EVENT_GROUP",
+      "args": {
+        "__label": "Update is_grounded based on whether player is on a platform",
+        "__collapse": false
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SET_PLATFORMER_CALLBACK_SCRIPT",
+            "args": {
+              "event": "groundStart",
+              "__scriptTabs": "scriptinput",
+              "__collapse": false
+            },
+            "children": {
+              "script": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "5",
+                    "value": {
+                      "type": "number",
+                      "value": 1
+                    },
+                    "__collapse": false
+                  },
+                  "id": "007aee29-4f1d-43f5-a566-ee8b57c65eda"
+                },
+                {
+                  "command": "EVENT_ACTOR_GET_POSITION",
+                  "args": {
+                    "actorId": "$self$",
+                    "vectorX": "3",
+                    "vectorY": "4",
+                    "__comment": false,
+                    "__collapse": true
+                  },
+                  "id": "b51a0201-985b-45fe-aef7-f4d5ce452d13"
+                },
+                {
+                  "command": "EVENT_CALL_CUSTOM_EVENT",
+                  "args": {
+                    "customEventId": "1a9390c8-b649-4626-9ddb-c5821e3ce89d",
+                    "$variable[V0]$": {
+                      "type": "variable",
+                      "value": "3"
+                    },
+                    "$variable[V1]$": {
+                      "type": "variable",
+                      "value": "4"
+                    },
+                    "__collapse": true
+                  },
+                  "id": "4f4d815f-2134-43c5-ba03-694dead59484"
+                }
+              ]
+            },
+            "id": "b5c8be5a-1527-4875-92e9-c4cb4174d5d6"
+          },
+          {
+            "command": "EVENT_SET_PLATFORMER_CALLBACK_SCRIPT",
+            "args": {
+              "event": "groundEnd",
+              "__scriptTabs": "scriptinput",
+              "__collapse": false
+            },
+            "children": {
+              "script": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "5",
+                    "value": {
+                      "type": "number",
+                      "value": 0
+                    },
+                    "__collapse": true
+                  },
+                  "id": "7dfd219a-b97c-48e8-a046-56b8aac83475"
+                }
+              ]
+            },
+            "id": "f49c0265-50f9-4373-a5a1-835551ab3858"
+          }
+        ]
+      },
+      "id": "a8fc322a-c62d-4ce7-9fde-5858e2feb52e"
+    },
+    {
+      "command": "EVENT_GROUP",
+      "args": {
+        "__label": "Store player position when moving left/right",
+        "__collapse": false
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SET_INPUT_SCRIPT",
+            "args": {
+              "input": [
+                "left",
+                "right"
+              ],
+              "override": false,
+              "__scriptTabs": "press"
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_LOOP",
+                  "args": {},
+                  "children": {
+                    "true": [
+                      {
+                        "command": "EVENT_IF_INPUT",
+                        "args": {
+                          "input": [
+                            "left",
+                            "right"
+                          ],
+                          "__collapseElse": false
+                        },
+                        "children": {
+                          "true": [
+                            {
+                              "command": "EVENT_ACTOR_GET_POSITION",
+                              "args": {
+                                "actorId": "$self$",
+                                "vectorX": "3",
+                                "vectorY": "4",
+                                "__comment": false,
+                                "__collapse": true
+                              },
+                              "id": "b244445e-f60f-4ae1-a4ce-269be048e419"
+                            },
+                            {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "variable",
+                                  "value": "5"
+                                },
+                                "__collapseElse": true
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_CALL_CUSTOM_EVENT",
+                                    "args": {
+                                      "customEventId": "1a9390c8-b649-4626-9ddb-c5821e3ce89d",
+                                      "$variable[V0]$": {
+                                        "type": "variable",
+                                        "value": "3"
+                                      },
+                                      "$variable[V1]$": {
+                                        "type": "variable",
+                                        "value": "4"
+                                      },
+                                      "__collapse": true
+                                    },
+                                    "id": "fc83ee83-2962-4eb3-b871-1a4461c1bef3"
+                                  }
+                                ],
+                                "false": []
+                              },
+                              "id": "c49c4ad2-0839-4e57-97a9-b7cf69f7cd4c"
+                            },
+                            {
+                              "command": "EVENT_TEXT_DRAW",
+                              "args": {
+                                "text": "$03$ $04$",
+                                "x": 18,
+                                "y": 0,
+                                "location": "background",
+                                "__collapse": true,
+                                "__comment": true,
+                                "__label": "Debug: Draw player x y to top-right"
+                              },
+                              "id": "3cc5d3a3-e91c-495d-9227-c7b9747d3b5d"
+                            },
+                            {
+                              "command": "EVENT_WAIT",
+                              "args": {
+                                "time": {
+                                  "type": "number",
+                                  "value": 0.1
+                                },
+                                "frames": {
+                                  "type": "number",
+                                  "value": 5
+                                },
+                                "units": "frames",
+                                "__collapse": true,
+                                "__comment": false
+                              },
+                              "id": "f59da4f3-dbb7-4661-a0d3-c79e20fcdfca"
+                            }
+                          ],
+                          "false": [
+                            {
+                              "command": "EVENT_STOP",
+                              "args": {},
+                              "id": "9ffa713a-ea15-4578-9971-caf108c0b1e0"
+                            }
+                          ]
+                        },
+                        "id": "9a823b9c-a676-4767-bd9a-a568571721eb"
+                      }
+                    ]
+                  },
+                  "id": "d13c893b-dca9-4cb2-ab4b-20c1fe2a4390"
+                }
+              ]
+            },
+            "id": "0d308114-a632-4ceb-9ced-f3a9bc05762f"
+          }
+        ]
+      },
+      "id": "9548d5c6-2362-422a-a5da-2edb2c50946f"
     }
   ],
   "playerHit1Script": [],
