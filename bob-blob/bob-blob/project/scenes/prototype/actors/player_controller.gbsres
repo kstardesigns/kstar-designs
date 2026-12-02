@@ -31,24 +31,79 @@
       "children": {
         "true": [
           {
-            "command": "EVENT_ACTOR_SET_STATE",
+            "command": "EVENT_IF",
             "args": {
-              "actorId": "player",
-              "spriteStateId": "Bob Idle Duck",
-              "loopAnim": false
+              "condition": {
+                "type": "not",
+                "value": {
+                  "type": "variable",
+                  "value": "0"
+                }
+              },
+              "__collapseElse": true
             },
-            "id": "a78453f6-6729-4f64-8eeb-f1830a103f8d"
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "0",
+                    "value": {
+                      "type": "true"
+                    }
+                  },
+                  "id": "887ec191-4687-4f84-b894-120afb9fc78a"
+                },
+                {
+                  "command": "EVENT_ACTOR_SET_STATE",
+                  "args": {
+                    "actorId": "player",
+                    "spriteStateId": "Bob Idle Duck",
+                    "loopAnim": false
+                  },
+                  "id": "a78453f6-6729-4f64-8eeb-f1830a103f8d"
+                }
+              ],
+              "false": []
+            },
+            "id": "be3e746e-dd45-495a-bbc2-ba3c088ec4f1"
           }
         ],
         "false": [
           {
-            "command": "EVENT_ACTOR_SET_STATE",
+            "command": "EVENT_IF",
             "args": {
-              "actorId": "player",
-              "spriteStateId": "",
-              "loopAnim": true
+              "condition": {
+                "type": "variable",
+                "value": "0"
+              },
+              "__collapseElse": true
             },
-            "id": "7f8265ea-5cf2-4f1d-b830-1ffbe27db1b3"
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "0",
+                    "value": {
+                      "type": "false"
+                    }
+                  },
+                  "id": "11b3e8e2-a904-4c9b-954b-cea64852aa1a"
+                },
+                {
+                  "command": "EVENT_ACTOR_SET_STATE",
+                  "args": {
+                    "actorId": "player",
+                    "spriteStateId": "",
+                    "loopAnim": true
+                  },
+                  "id": "7f8265ea-5cf2-4f1d-b830-1ffbe27db1b3"
+                }
+              ],
+              "false": []
+            },
+            "id": "a99a1faa-83b3-40b5-aeba-2d6bb9e9aebb"
           }
         ]
       },
