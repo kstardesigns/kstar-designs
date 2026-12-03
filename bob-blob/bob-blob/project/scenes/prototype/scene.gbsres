@@ -48,7 +48,7 @@
       "command": "EVENT_TEXT",
       "args": {
         "text": [
-          "this dialog is here so you can\npress start to get a random number"
+          "this dialog is here so you can\npress start to get a random #\n"
         ],
         "__section": "text",
         "avatarId": "",
@@ -65,7 +65,8 @@
         "closeWhen": "key",
         "closeButton": "a",
         "closeDelayTime": 0.5,
-        "closeDelayFrames": 30
+        "closeDelayFrames": 30,
+        "__collapse": true
       },
       "id": "4f3f50eb-7394-49b5-b61c-506a5673212f"
     },
@@ -76,7 +77,9 @@
           "start"
         ],
         "override": true,
-        "__scriptTabs": "press"
+        "__scriptTabs": "press",
+        "__collapse": true,
+        "__label": "START: Seed RNG"
       },
       "children": {
         "true": [
@@ -111,10 +114,9 @@
                   "args": {
                     "variable": "5",
                     "value": {
-                      "type": "number",
-                      "value": 1
+                      "type": "true"
                     },
-                    "__collapse": false
+                    "__collapse": true
                   },
                   "id": "007aee29-4f1d-43f5-a566-ee8b57c65eda"
                 },
@@ -141,7 +143,7 @@
                       "type": "variable",
                       "value": "4"
                     },
-                    "__collapse": true
+                    "__collapse": false
                   },
                   "id": "4f4d815f-2134-43c5-ba03-694dead59484"
                 }
@@ -163,8 +165,7 @@
                   "args": {
                     "variable": "5",
                     "value": {
-                      "type": "number",
-                      "value": 0
+                      "type": "false"
                     },
                     "__collapse": true
                   },
@@ -181,8 +182,68 @@
     {
       "command": "EVENT_GROUP",
       "args": {
-        "__label": "Store player position when moving left/right",
-        "__collapse": false
+        "__label": "Update is_on_ladder based on whether player is on a ladder",
+        "__collapse": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SET_PLATFORMER_CALLBACK_SCRIPT",
+            "args": {
+              "event": "ladderStart",
+              "__scriptTabs": "scriptinput",
+              "__collapse": false
+            },
+            "children": {
+              "script": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "7",
+                    "value": {
+                      "type": "true"
+                    },
+                    "__collapse": true
+                  },
+                  "id": "13d51807-413c-4f89-83c9-f6c8650b709a"
+                }
+              ]
+            },
+            "id": "2f49046e-9622-4cb9-9ede-66f034e572eb"
+          },
+          {
+            "command": "EVENT_SET_PLATFORMER_CALLBACK_SCRIPT",
+            "args": {
+              "event": "ladderEnd",
+              "__scriptTabs": "scriptinput",
+              "__collapse": false
+            },
+            "children": {
+              "script": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "7",
+                    "value": {
+                      "type": "false"
+                    },
+                    "__collapse": true
+                  },
+                  "id": "ca941b13-c60e-4854-ae7c-cbde23d49bcf"
+                }
+              ]
+            },
+            "id": "c4d45385-147c-4f4c-b6df-8b4421fdcea3"
+          }
+        ]
+      },
+      "id": "70302ac2-c55f-4fd7-a59b-80b96d87687b"
+    },
+    {
+      "command": "EVENT_GROUP",
+      "args": {
+        "__label": "Store player position when moving left/right, call Make ground slimy script",
+        "__collapse": true
       },
       "children": {
         "true": [
@@ -221,7 +282,7 @@
                                 "vectorX": "3",
                                 "vectorY": "4",
                                 "__comment": false,
-                                "__collapse": true
+                                "__collapse": false
                               },
                               "id": "b244445e-f60f-4ae1-a4ce-269be048e419"
                             },
@@ -248,7 +309,7 @@
                                         "type": "variable",
                                         "value": "4"
                                       },
-                                      "__collapse": true
+                                      "__collapse": false
                                     },
                                     "id": "fc83ee83-2962-4eb3-b871-1a4461c1bef3"
                                   }

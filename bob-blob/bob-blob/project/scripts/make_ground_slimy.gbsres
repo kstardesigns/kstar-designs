@@ -2,7 +2,7 @@
   "_resourceType": "script",
   "id": "1a9390c8-b649-4626-9ddb-c5821e3ce89d",
   "name": "Make ground slimy",
-  "description": "",
+  "description": "Swaps the background tile of the 2 tiles right below player so it shows slime on the tile. Currently for Solid / Collision top style collisions",
   "variables": {
     "V0": {
       "id": "V0",
@@ -19,86 +19,224 @@
   "symbol": "script_1",
   "script": [
     {
-      "command": "EVENT_VARIABLE_MATH",
+      "command": "EVENT_SET_VALUE",
       "args": {
-        "vectorX": "6",
-        "operation": "set",
-        "other": "rnd",
-        "vectorY": "V0",
-        "value": "0",
-        "minValue": "0",
-        "maxValue": 2,
-        "clamp": false
-      },
-      "id": "fcb15c5f-fce1-46d1-89d4-94170897a5c6"
-    },
-    {
-      "command": "EVENT_REPLACE_TILE_XY",
-      "args": {
-        "x": {
-          "type": "variable",
-          "value": "V0"
-        },
-        "y": {
+        "variable": "8",
+        "value": {
           "type": "expression",
-          "value": "$V1$ + 1"
+          "value": "$V0$ % 3"
         },
-        "tilesetId": "5f16592f-cb7b-496f-8081-34b640c0dafc",
-        "tileIndex": {
-          "type": "variable",
-          "value": "6"
-        },
-        "__comment": false,
         "__collapse": true
       },
-      "id": "21d7de66-85ff-4a19-856b-a537de7cc1c0"
+      "id": "94e49878-7383-4784-86c1-4aad467d67ea"
     },
     {
-      "command": "EVENT_REPLACE_TILE_XY",
+      "command": "EVENT_SET_VALUE",
       "args": {
-        "x": {
+        "variable": "6",
+        "value": {
           "type": "expression",
-          "value": "$V0$ + 1"
+          "value": "($V0$ + 1) % 3"
         },
-        "y": {
-          "type": "expression",
-          "value": "$V1$ + 1"
-        },
-        "tilesetId": "5f16592f-cb7b-496f-8081-34b640c0dafc",
-        "tileIndex": {
-          "type": "variable",
-          "value": "6"
-        },
-        "__comment": false,
         "__collapse": true
       },
-      "id": "46589135-9fed-4319-8d58-4e61180bc9dd"
+      "id": "d73a520a-cbd9-4261-ad67-e33bf60229ac"
     },
     {
-      "command": "EVENT_TEXT",
+      "command": "EVENT_GROUP",
       "args": {
-        "text": [
-          "the slimy ground was at\n$V0$, $V1$"
-        ],
-        "__section": "text",
-        "avatarId": "",
-        "minHeight": 4,
-        "maxHeight": 7,
-        "textX": 1,
-        "textY": 1,
-        "textHeight": 5,
-        "position": "bottom",
-        "clearPrevious": true,
-        "showFrame": "true",
-        "speedIn": -1,
-        "speedOut": -1,
-        "closeWhen": "key",
-        "closeButton": "a",
-        "closeDelayTime": 0.5,
-        "closeDelayFrames": 30,
-        "__comment": true
+        "__label": "If \"Collision top\" type tile",
+        "__collapse": true
       },
-      "id": "917a8589-774c-4717-9324-c46a333eea73"
+      "children": {
+        "true": [
+          {
+            "command": "GUD_EVENT_IF_COLLISION_AT_TILE",
+            "args": {
+              "tx": {
+                "type": "variable",
+                "value": "V0"
+              },
+              "ty": {
+                "type": "expression",
+                "value": "$V1$ + 1"
+              },
+              "tileMask": 1,
+              "__collapseElse": true,
+              "__collapse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_REPLACE_TILE_XY",
+                  "args": {
+                    "x": {
+                      "type": "variable",
+                      "value": "V0"
+                    },
+                    "y": {
+                      "type": "expression",
+                      "value": "$V1$ + 1"
+                    },
+                    "tilesetId": "5f16592f-cb7b-496f-8081-34b640c0dafc",
+                    "tileIndex": {
+                      "type": "variable",
+                      "value": "8"
+                    },
+                    "__comment": false,
+                    "__collapse": false
+                  },
+                  "id": "21d7de66-85ff-4a19-856b-a537de7cc1c0"
+                }
+              ],
+              "false": []
+            },
+            "id": "041d31cd-7161-4239-95fb-ad83d06d08ca"
+          },
+          {
+            "command": "GUD_EVENT_IF_COLLISION_AT_TILE",
+            "args": {
+              "tx": {
+                "type": "expression",
+                "value": "$V0$ + 1"
+              },
+              "ty": {
+                "type": "expression",
+                "value": "$V1$ + 1"
+              },
+              "tileMask": 1,
+              "__collapseElse": true,
+              "__collapse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_REPLACE_TILE_XY",
+                  "args": {
+                    "x": {
+                      "type": "expression",
+                      "value": "$V0$ + 1"
+                    },
+                    "y": {
+                      "type": "expression",
+                      "value": "$V1$ + 1"
+                    },
+                    "tilesetId": "5f16592f-cb7b-496f-8081-34b640c0dafc",
+                    "tileIndex": {
+                      "type": "variable",
+                      "value": "6"
+                    },
+                    "__comment": false,
+                    "__collapse": false
+                  },
+                  "id": "46589135-9fed-4319-8d58-4e61180bc9dd"
+                }
+              ],
+              "false": []
+            },
+            "id": "98427592-5c62-4cee-bd80-7df6428e4fed"
+          }
+        ]
+      },
+      "id": "ffa905de-fcb8-4b25-8002-47d9598cb758"
+    },
+    {
+      "command": "EVENT_GROUP",
+      "args": {
+        "__label": "If \"Solid\" type tile",
+        "__collapse": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "GUD_EVENT_IF_COLLISION_AT_TILE",
+            "args": {
+              "tx": {
+                "type": "variable",
+                "value": "V0"
+              },
+              "ty": {
+                "type": "expression",
+                "value": "$V1$ + 1"
+              },
+              "tileMask": 15,
+              "__collapseElse": true,
+              "__collapse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_REPLACE_TILE_XY",
+                  "args": {
+                    "x": {
+                      "type": "variable",
+                      "value": "V0"
+                    },
+                    "y": {
+                      "type": "expression",
+                      "value": "$V1$ + 1"
+                    },
+                    "tilesetId": "5f16592f-cb7b-496f-8081-34b640c0dafc",
+                    "tileIndex": {
+                      "type": "variable",
+                      "value": "8"
+                    },
+                    "__comment": false,
+                    "__collapse": false
+                  },
+                  "id": "89c55324-aaaa-44b8-8c7a-52a86257a1cd"
+                }
+              ],
+              "false": []
+            },
+            "id": "958930cf-b160-40d9-b513-c0d44f91da0f"
+          },
+          {
+            "command": "GUD_EVENT_IF_COLLISION_AT_TILE",
+            "args": {
+              "tx": {
+                "type": "expression",
+                "value": "$V0$ + 1"
+              },
+              "ty": {
+                "type": "expression",
+                "value": "$V1$ + 1"
+              },
+              "tileMask": 15,
+              "__collapseElse": false,
+              "__collapse": false
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_REPLACE_TILE_XY",
+                  "args": {
+                    "x": {
+                      "type": "expression",
+                      "value": "$V0$ + 1"
+                    },
+                    "y": {
+                      "type": "expression",
+                      "value": "$V1$ + 1"
+                    },
+                    "tilesetId": "5f16592f-cb7b-496f-8081-34b640c0dafc",
+                    "tileIndex": {
+                      "type": "variable",
+                      "value": "6"
+                    },
+                    "__comment": false,
+                    "__collapse": false
+                  },
+                  "id": "0ca8aa5e-b3a1-4387-8fd1-b6279c48bc31"
+                }
+              ],
+              "false": []
+            },
+            "id": "84484f47-3f85-49a7-8980-ddcf3748fec8"
+          }
+        ]
+      },
+      "id": "c1f362e5-83e7-42c0-a6ba-8c015a4f290a"
     }
   ]
 }
