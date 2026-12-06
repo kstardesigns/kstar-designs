@@ -29,7 +29,7 @@
     "",
     ""
   ],
-  "collisions": "002+103+0011+103+0011+103+008+052+007+103+0011+103+0011+113+014+004+052+007+103+0011+103+007+018+002+103+0011+103+0011+016+003+052+003a+052+001b+0f14+0028+",
+  "collisions": "002+103+0011+103+0011+103+008+012+007+103+0011+103+0011+113+014+004+012+007+103+0011+103+007+018+002+103+0011+103+0011+016+003+012+003a+012+001b+0f14+0028+",
   "autoFadeSpeed": 1,
   "symbol": "scene_1",
   "x": 80,
@@ -40,57 +40,9 @@
       "args": {
         "actorId": "$self$",
         "speed": 15,
-        "__collapse": false
-      },
-      "id": "a91ddc89-aaf1-4181-ab65-49a88bba85f3"
-    },
-    {
-      "command": "EVENT_TEXT",
-      "args": {
-        "text": [
-          "this dialog is here so you can\npress start to get a random #\n"
-        ],
-        "__section": "text",
-        "avatarId": "",
-        "minHeight": 4,
-        "maxHeight": 7,
-        "textX": 1,
-        "textY": 1,
-        "textHeight": 5,
-        "position": "bottom",
-        "clearPrevious": true,
-        "showFrame": "true",
-        "speedIn": -1,
-        "speedOut": -1,
-        "closeWhen": "key",
-        "closeButton": "a",
-        "closeDelayTime": 0.5,
-        "closeDelayFrames": 30,
         "__collapse": true
       },
-      "id": "4f3f50eb-7394-49b5-b61c-506a5673212f"
-    },
-    {
-      "command": "EVENT_SET_INPUT_SCRIPT",
-      "args": {
-        "input": [
-          "start"
-        ],
-        "override": true,
-        "__scriptTabs": "press",
-        "__collapse": true,
-        "__label": "START: Seed RNG"
-      },
-      "children": {
-        "true": [
-          {
-            "command": "EVENT_RNG_SEED",
-            "args": {},
-            "id": "bd3a327a-eb18-4db0-8841-66054dd757dd"
-          }
-        ]
-      },
-      "id": "384f6fc7-6b41-45fb-b51c-1e46c6511a12"
+      "id": "a91ddc89-aaf1-4181-ab65-49a88bba85f3"
     },
     {
       "command": "EVENT_GROUP",
@@ -183,7 +135,7 @@
       "command": "EVENT_GROUP",
       "args": {
         "__label": "Update is_on_ladder based on whether player is on a ladder",
-        "__collapse": false
+        "__collapse": true
       },
       "children": {
         "true": [
@@ -254,7 +206,7 @@
       "command": "EVENT_GROUP",
       "args": {
         "__label": "Store player position when moving left/right, call Make ground slimy script",
-        "__collapse": false
+        "__collapse": true
       },
       "children": {
         "true": [
@@ -392,6 +344,46 @@
         ]
       },
       "id": "9548d5c6-2362-422a-a5da-2edb2c50946f"
+    },
+    {
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": true,
+        "__scriptTabs": "press"
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "Paused."
+              ],
+              "__section": "text",
+              "avatarId": "",
+              "minHeight": 4,
+              "maxHeight": 7,
+              "textX": 1,
+              "textY": 1,
+              "textHeight": 5,
+              "position": "bottom",
+              "clearPrevious": true,
+              "showFrame": "true",
+              "speedIn": -1,
+              "speedOut": -1,
+              "closeWhen": "key",
+              "closeButton": "a",
+              "closeDelayTime": 0.5,
+              "closeDelayFrames": 30
+            },
+            "id": "2dd9950f-54df-4771-8909-d362b9bb2475"
+          }
+        ]
+      },
+      "id": "ca859798-51da-4da8-a3a1-371abea149b4"
     }
   ],
   "playerHit1Script": [],
@@ -402,5 +394,6 @@
     1,
     2,
     3
-  ]
+  ],
+  "autoFadeEventCollapse": true
 }
