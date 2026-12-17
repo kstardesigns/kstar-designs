@@ -17,15 +17,15 @@
     "5cefe850-cad0-43ee-8397-ed5f08707120",
     "6ef9848f-e9f6-46a5-961a-3fd47e5395fa",
     "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01",
-    ""
+    "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01"
   ],
   "spritePaletteIds": [
     "c31c37c9-0240-433e-9356-82b6574ed833",
     "c91e0e1a-d369-4ad9-b2e6-874927180b9a",
-    "",
-    "",
-    "",
-    "",
+    "76ebc5cc-f59b-4406-b3b0-74e55c429759",
+    "539a0626-9fd8-4b0b-a12e-6f6001874161",
+    "8ade667d-a3b5-4626-85fc-86c05250fd88",
+    "85223784-5675-48a7-8094-ceed1a2c11e4",
     "",
     ""
   ],
@@ -48,7 +48,7 @@
       "command": "EVENT_GROUP",
       "args": {
         "__label": "Update is_grounded based on whether player is on a platform",
-        "__collapse": false
+        "__collapse": true
       },
       "children": {
         "true": [
@@ -206,7 +206,7 @@
       "command": "EVENT_GROUP",
       "args": {
         "__label": "Store player position when moving left/right, call Make ground slimy script",
-        "__collapse": true
+        "__collapse": false
       },
       "children": {
         "true": [
@@ -250,13 +250,59 @@
                         "children": {
                           "true": [
                             {
+                              "command": "EVENT_IF",
+                              "args": {
+                                "condition": {
+                                  "type": "gte",
+                                  "valueA": {
+                                    "type": "variable",
+                                    "value": "3"
+                                  },
+                                  "valueB": {
+                                    "type": "number",
+                                    "value": 15
+                                  }
+                                },
+                                "__collapseElse": false
+                              },
+                              "children": {
+                                "true": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_DIRECTION",
+                                    "args": {
+                                      "actorId": "83e50a9a-4983-49cf-8651-9174771ec6fe",
+                                      "direction": {
+                                        "type": "direction",
+                                        "value": "right"
+                                      }
+                                    },
+                                    "id": "4e32ebba-95e0-4bcf-a763-e95b1bb7e77a"
+                                  }
+                                ],
+                                "false": [
+                                  {
+                                    "command": "EVENT_ACTOR_SET_DIRECTION",
+                                    "args": {
+                                      "actorId": "83e50a9a-4983-49cf-8651-9174771ec6fe",
+                                      "direction": {
+                                        "type": "direction",
+                                        "value": "left"
+                                      }
+                                    },
+                                    "id": "964d978e-5da2-4805-ae15-13e14fe919c4"
+                                  }
+                                ]
+                              },
+                              "id": "4dd2b481-c681-4091-92bf-779ff603242e"
+                            },
+                            {
                               "command": "EVENT_ACTOR_GET_POSITION",
                               "args": {
                                 "actorId": "$self$",
                                 "vectorX": "3",
                                 "vectorY": "4",
                                 "__comment": false,
-                                "__collapse": false
+                                "__collapse": true
                               },
                               "id": "b244445e-f60f-4ae1-a4ce-269be048e419"
                             },
@@ -267,7 +313,8 @@
                                   "type": "variable",
                                   "value": "5"
                                 },
-                                "__collapseElse": true
+                                "__collapseElse": true,
+                                "__collapse": true
                               },
                               "children": {
                                 "true": [

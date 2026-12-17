@@ -1,0 +1,68 @@
+{
+  "_resourceType": "trigger",
+  "id": "2590f125-ea6a-4c45-a8f8-dd7fb8d95c99",
+  "name": "Set orange slimed",
+  "prefabId": "",
+  "x": 15,
+  "y": 5,
+  "symbol": "trigger_1",
+  "prefabScriptOverrides": {},
+  "width": 1,
+  "height": 1,
+  "script": [
+    {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "not",
+          "value": {
+            "type": "variable",
+            "value": "9"
+          }
+        },
+        "__collapseElse": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SET_VALUE",
+            "args": {
+              "variable": "9",
+              "value": {
+                "type": "true"
+              }
+            },
+            "id": "45f49910-718d-46fd-9ee4-3869f401ea31"
+          },
+          {
+            "command": "EVENT_WAIT",
+            "args": {
+              "time": {
+                "type": "number",
+                "value": 0.5
+              },
+              "frames": {
+                "type": "number",
+                "value": 1
+              }
+            },
+            "id": "c9b921af-b695-4067-97b2-01de788ddc88"
+          },
+          {
+            "command": "EVENT_ACTOR_SET_STATE",
+            "args": {
+              "actorId": "83e50a9a-4983-49cf-8651-9174771ec6fe",
+              "spriteStateId": "Orange w Green NPC",
+              "loopAnim": true
+            },
+            "id": "6eb4176b-7279-490e-8b9e-9328cd891526"
+          }
+        ],
+        "false": []
+      },
+      "id": "5fc6caa1-2db6-4383-b71e-b95816d8464c"
+    }
+  ],
+  "leaveScript": [],
+  "_index": 1
+}
