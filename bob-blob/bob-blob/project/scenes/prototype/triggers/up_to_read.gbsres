@@ -11,13 +11,32 @@
   "height": 1,
   "script": [
     {
-      "command": "EVENT_ACTOR_SET_STATE",
+      "command": "EVENT_IF",
       "args": {
-        "actorId": "4cc936c4-2e73-46e8-a47d-18036baac62c",
-        "spriteStateId": "Up Shown",
-        "loopAnim": true
+        "condition": {
+          "type": "not",
+          "value": {
+            "type": "variable",
+            "value": "16"
+          }
+        },
+        "__collapseElse": true
       },
-      "id": "a4332fd4-37fa-4793-b182-ce9f5358d5bc"
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_ACTOR_SET_STATE",
+            "args": {
+              "actorId": "4cc936c4-2e73-46e8-a47d-18036baac62c",
+              "spriteStateId": "Up Shown",
+              "loopAnim": true
+            },
+            "id": "a4332fd4-37fa-4793-b182-ce9f5358d5bc"
+          }
+        ],
+        "false": []
+      },
+      "id": "c8d86fb5-f66d-490a-b316-0e6772d9ae5c"
     },
     {
       "command": "EVENT_SET_INPUT_SCRIPT",
@@ -30,6 +49,44 @@
       },
       "children": {
         "true": [
+          {
+            "command": "EVENT_IF",
+            "args": {
+              "condition": {
+                "type": "not",
+                "value": {
+                  "type": "variable",
+                  "value": "16"
+                }
+              },
+              "__collapseElse": true
+            },
+            "children": {
+              "true": [
+                {
+                  "command": "EVENT_SET_VALUE",
+                  "args": {
+                    "variable": "16",
+                    "value": {
+                      "type": "true"
+                    }
+                  },
+                  "id": "dbeece1c-f1e0-4e76-848e-3fee95656d3c"
+                }
+              ],
+              "false": []
+            },
+            "id": "24990a9a-6142-4987-b649-220e5545b47c"
+          },
+          {
+            "command": "EVENT_ACTOR_SET_STATE",
+            "args": {
+              "actorId": "4cc936c4-2e73-46e8-a47d-18036baac62c",
+              "spriteStateId": "",
+              "loopAnim": true
+            },
+            "id": "ac8a8b14-aa7b-457a-91d0-8d7fb29897be"
+          },
           {
             "command": "EVENT_SWITCH",
             "args": {
@@ -360,7 +417,7 @@
                   "command": "EVENT_GROUP",
                   "args": {
                     "__label": "STENCIL",
-                    "__collapse": true
+                    "__collapse": false
                   },
                   "children": {
                     "true": [
@@ -390,7 +447,7 @@
                           "closeButton": "a",
                           "closeDelayTime": 0.5,
                           "closeDelayFrames": 30,
-                          "__collapse": true
+                          "__collapse": false
                         },
                         "id": "be458d45-1f7c-49d5-b89e-2fbf66a2a2c4"
                       }
