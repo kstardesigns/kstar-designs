@@ -385,6 +385,19 @@
                   "id": "007aee29-4f1d-43f5-a566-ee8b57c65eda"
                 },
                 {
+                  "command": "EVENT_SOUND_PLAY_EFFECT",
+                  "args": {
+                    "type": "7db5f3c0-18a9-45f0-9284-77545ec2d324",
+                    "priority": "medium",
+                    "pitch": 4,
+                    "frequency": 200,
+                    "duration": 0.5,
+                    "wait": true,
+                    "effect": 1
+                  },
+                  "id": "d0636b39-670c-4bc5-873b-f549d859d525"
+                },
+                {
                   "command": "EVENT_ACTOR_GET_POSITION",
                   "args": {
                     "actorId": "$self$",
@@ -518,7 +531,7 @@
       "command": "EVENT_GROUP",
       "args": {
         "__label": "Store player position when moving left/right, call Make ground slimy script",
-        "__collapse": true
+        "__collapse": false
       },
       "children": {
         "true": [
@@ -575,7 +588,8 @@
                                     "value": 15
                                   }
                                 },
-                                "__collapseElse": false
+                                "__collapseElse": false,
+                                "__collapse": true
                               },
                               "children": {
                                 "true": [
@@ -626,7 +640,7 @@
                                   "value": "5"
                                 },
                                 "__collapseElse": true,
-                                "__collapse": true
+                                "__collapse": false
                               },
                               "children": {
                                 "true": [
@@ -658,7 +672,7 @@
                                 "x": 18,
                                 "y": 0,
                                 "location": "background",
-                                "__collapse": true,
+                                "__collapse": false,
                                 "__comment": true,
                                 "__label": "Debug: Draw player x y to top-right"
                               },
@@ -676,7 +690,7 @@
                                   "value": 5
                                 },
                                 "units": "frames",
-                                "__collapse": true,
+                                "__collapse": false,
                                 "__comment": false
                               },
                               "id": "f59da4f3-dbb7-4661-a0d3-c79e20fcdfca"
@@ -703,6 +717,48 @@
         ]
       },
       "id": "9548d5c6-2362-422a-a5da-2edb2c50946f"
+    },
+    {
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "select"
+        ],
+        "override": true,
+        "__scriptTabs": "press",
+        "__label": "SELECT button: view credits",
+        "__collapse": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_TEXT",
+            "args": {
+              "text": [
+                "!F:0e80ee3d-d127-4f12-888b-023c184ee7b7!Created by Kstar Games\n~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~\nPlugins by mikeleisz & \npauthomas\nMusic by lillstrumpa"
+              ],
+              "__section": "text",
+              "avatarId": "",
+              "minHeight": 4,
+              "maxHeight": 7,
+              "textX": 1,
+              "textY": 1,
+              "textHeight": 5,
+              "position": "bottom",
+              "clearPrevious": true,
+              "showFrame": "true",
+              "speedIn": -1,
+              "speedOut": -1,
+              "closeWhen": "key",
+              "closeButton": "a",
+              "closeDelayTime": 0.5,
+              "closeDelayFrames": 30
+            },
+            "id": "95aea8d7-9cec-446a-8345-e179c26cf929"
+          }
+        ]
+      },
+      "id": "f94a61ef-0d15-4e90-a88e-6c65aa64c3fd"
     },
     {
       "command": "EVENT_SET_INPUT_SCRIPT",
@@ -1504,7 +1560,8 @@
         "timer": 1,
         "duration": 0.5,
         "frames": 30,
-        "__scriptTabs": "end"
+        "__scriptTabs": "end",
+        "__collapse": true
       },
       "children": {
         "script": [
@@ -1607,6 +1664,13 @@
         ]
       },
       "id": "910b79c4-43ef-46eb-b8ed-f37e49ed81ce"
+    },
+    {
+      "command": "EVENT_MUSIC_PLAY",
+      "args": {
+        "musicId": "520628ff-36d4-4f16-b2c6-f4f4dac6d538"
+      },
+      "id": "7dd6206a-c75f-4520-ba18-1accc0a2ce60"
     }
   ],
   "playerHit1Script": [],
