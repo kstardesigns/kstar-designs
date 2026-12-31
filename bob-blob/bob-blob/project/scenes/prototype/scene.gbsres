@@ -39,8 +39,8 @@
       "id": "13dabba6-49ac-44a3-95b6-f3932ef1e7f6",
       "command": "EVENT_GROUP",
       "args": {
-        "__label": "Initialize variables",
-        "__collapse": false
+        "__label": "Initialize variables & states",
+        "__collapse": true
       },
       "children": {
         "true": [
@@ -100,6 +100,38 @@
               "__collapse": true
             },
             "id": "ffa0824c-eefd-423a-9d24-17210495eed4"
+          },
+          {
+            "command": "EVENT_ACTOR_SET_STATE",
+            "args": {
+              "actorId": "83e50a9a-4983-49cf-8651-9174771ec6fe",
+              "spriteStateId": "",
+              "loopAnim": true,
+              "__collapse": true,
+              "__comment": false
+            },
+            "id": "029831e8-9010-4c53-994d-23df62a04450"
+          },
+          {
+            "command": "EVENT_ACTOR_SET_STATE",
+            "args": {
+              "actorId": "21895ef3-1331-48f8-8df4-f756fa56626a",
+              "spriteStateId": "Blue NPC",
+              "loopAnim": true,
+              "__collapse": true,
+              "__comment": false
+            },
+            "id": "ad4911a6-92d8-4f78-908c-429f38153cf8"
+          },
+          {
+            "command": "EVENT_ACTOR_SET_STATE",
+            "args": {
+              "actorId": "de8ba064-4a17-46df-994d-3949ecf8f460",
+              "spriteStateId": "Pink NPC",
+              "loopAnim": true,
+              "__comment": false
+            },
+            "id": "0b573575-9e8c-4941-9ed9-3f5fe73f2f1a"
           }
         ]
       }
@@ -924,7 +956,7 @@
               "option16_d": 0,
               "cancelOnB": true,
               "cancelOnLastOption": true,
-              "__collapse": false
+              "__collapse": true
             },
             "id": "29fa7daf-abba-4f5c-b975-ef0ef7fe6c1d"
           },
@@ -1536,7 +1568,7 @@
                     "palette5": "85223784-5675-48a7-8094-ceed1a2c11e4",
                     "palette6": "keep",
                     "palette7": "keep",
-                    "__collapse": true
+                    "__collapse": false
                   },
                   "id": "1a692215-8f38-44b9-a0c1-24714a99e048"
                 },
@@ -1687,278 +1719,306 @@
       "id": "910b79c4-43ef-46eb-b8ed-f37e49ed81ce"
     },
     {
+      "command": "EVENT_IF",
+      "args": {
+        "condition": {
+          "type": "gt",
+          "valueA": {
+            "type": "variable",
+            "value": "14"
+          },
+          "valueB": {
+            "type": "number",
+            "value": 0
+          }
+        },
+        "__collapseElse": true,
+        "__collapse": true
+      },
+      "children": {
+        "true": [
+          {
+            "command": "EVENT_SWITCH",
+            "args": {
+              "variable": "14",
+              "choices": 4,
+              "__collapseCase0": true,
+              "__collapseCase1": true,
+              "__collapseCase2": true,
+              "__collapseCase3": true,
+              "__collapseCase4": false,
+              "__collapseCase5": false,
+              "__collapseCase6": false,
+              "__collapseCase7": false,
+              "__collapseCase8": false,
+              "__collapseCase9": false,
+              "__collapseCase10": false,
+              "__collapseCase11": false,
+              "__collapseCase12": false,
+              "__collapseCase13": false,
+              "__collapseCase14": false,
+              "__collapseCase15": false,
+              "__collapseElse": false,
+              "value0": {
+                "type": "number",
+                "value": 1
+              },
+              "value1": {
+                "type": "number",
+                "value": 2
+              },
+              "value2": {
+                "type": "number",
+                "value": 3
+              },
+              "value3": {
+                "type": "number",
+                "value": 4
+              },
+              "value4": {
+                "type": "number",
+                "value": 0
+              },
+              "__collapse": false,
+              "__comment": false
+            },
+            "children": {
+              "true0": [
+                {
+                  "command": "EVENT_COMMENT",
+                  "args": {
+                    "text": "slime is orange",
+                    "__collapse": true
+                  },
+                  "id": "41b7e4f8-a62e-40b4-ba44-47631bb28421"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_SPRITE",
+                  "args": {
+                    "palette0": "c91e0e1a-d369-4ad9-b2e6-874927180b9a",
+                    "palette1": "8ade667d-a3b5-4626-85fc-86c05250fd88",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "85223784-5675-48a7-8094-ceed1a2c11e4",
+                    "palette5": "c31c37c9-0240-433e-9356-82b6574ed833",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true
+                  },
+                  "id": "15bf1bee-dad3-4d0b-931a-a344e9f48e63"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_BACKGROUND",
+                  "args": {
+                    "palette0": "keep",
+                    "palette1": "20c88613-6d69-4d81-aa93-7cfc318856a9",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "c2e2ed51-fb82-4159-a325-843f2fd79e09",
+                    "palette5": "keep",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true
+                  },
+                  "id": "7a25c7f0-0467-495a-aab9-d06308b765fd"
+                }
+              ],
+              "true1": [
+                {
+                  "command": "EVENT_COMMENT",
+                  "args": {
+                    "text": "slime is blue",
+                    "__collapse": true
+                  },
+                  "id": "e426af76-ab23-49a7-85d8-0ce3316de2fd"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_SPRITE",
+                  "args": {
+                    "palette0": "8ade667d-a3b5-4626-85fc-86c05250fd88",
+                    "palette1": "85223784-5675-48a7-8094-ceed1a2c11e4",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "c31c37c9-0240-433e-9356-82b6574ed833",
+                    "palette5": "c91e0e1a-d369-4ad9-b2e6-874927180b9a",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true
+                  },
+                  "id": "5da80c96-ea05-40b5-b88f-67c5bf39fcb3"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_BACKGROUND",
+                  "args": {
+                    "palette0": "keep",
+                    "palette1": "9116cf8d-1883-4aa6-9d9b-d115c9bd9a99",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "d88e0c42-78c7-43d0-9e83-4945f4c62a51",
+                    "palette5": "keep",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true
+                  },
+                  "id": "ec1238b5-256b-4cdf-b371-1e40cd2863b1"
+                }
+              ],
+              "true2": [
+                {
+                  "command": "EVENT_COMMENT",
+                  "args": {
+                    "text": "slime is pink",
+                    "__collapse": true
+                  },
+                  "id": "63fa40b6-0eda-49ae-a089-0c670d3ce49b"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_SPRITE",
+                  "args": {
+                    "palette0": "85223784-5675-48a7-8094-ceed1a2c11e4",
+                    "palette1": "c31c37c9-0240-433e-9356-82b6574ed833",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "c91e0e1a-d369-4ad9-b2e6-874927180b9a",
+                    "palette5": "8ade667d-a3b5-4626-85fc-86c05250fd88",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true
+                  },
+                  "id": "a0bb5b4e-5e88-4eba-8715-9323837e5365"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_BACKGROUND",
+                  "args": {
+                    "palette0": "keep",
+                    "palette1": "94e0b001-5472-4550-a2c5-914652250e3f",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "f5c41391-9c3d-4d02-a556-8b812c6d6777",
+                    "palette5": "keep",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true
+                  },
+                  "id": "150a3bfc-71d7-4dbc-a85e-75abfdc8a785"
+                }
+              ],
+              "true3": [
+                {
+                  "command": "EVENT_COMMENT",
+                  "args": {
+                    "text": "slime is gray",
+                    "__collapse": true
+                  },
+                  "id": "1ac1d413-2d3a-49c9-b69e-fbcab4cb17ae"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_SPRITE",
+                  "args": {
+                    "palette0": "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01",
+                    "palette1": "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01",
+                    "palette5": "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true
+                  },
+                  "id": "b59e86da-2aae-4b10-9d78-1b8a5511c5b7"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_BACKGROUND",
+                  "args": {
+                    "palette0": "keep",
+                    "palette1": "60863fc5-b7a9-4258-86f5-c70f17a2e9ac",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "04e069b9-3d91-46f8-84a7-3f9c16d596de",
+                    "palette5": "keep",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true
+                  },
+                  "id": "6bacd21f-f466-4478-9934-2e72cb369a11"
+                }
+              ],
+              "true4": [],
+              "true5": [],
+              "true6": [],
+              "true7": [],
+              "true8": [],
+              "true9": [],
+              "true10": [],
+              "true11": [],
+              "true12": [],
+              "true13": [],
+              "true14": [],
+              "true15": [],
+              "false": [
+                {
+                  "command": "EVENT_COMMENT",
+                  "args": {
+                    "text": "Default: bob is green, npc3 is pink"
+                  },
+                  "id": "357f4dce-4ab2-4771-9f05-ff19ebd8f328"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_SPRITE",
+                  "args": {
+                    "palette0": "c31c37c9-0240-433e-9356-82b6574ed833",
+                    "palette1": "c91e0e1a-d369-4ad9-b2e6-874927180b9a",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "8ade667d-a3b5-4626-85fc-86c05250fd88",
+                    "palette5": "85223784-5675-48a7-8094-ceed1a2c11e4",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true,
+                    "__comment": true
+                  },
+                  "id": "eb187e14-31bf-4b46-a710-0eadbfc0a9ef"
+                },
+                {
+                  "command": "EVENT_PALETTE_SET_BACKGROUND",
+                  "args": {
+                    "palette0": "keep",
+                    "palette1": "2967d44c-58d0-41bf-8825-088bc3110145",
+                    "palette2": "keep",
+                    "palette3": "keep",
+                    "palette4": "5cefe850-cad0-43ee-8397-ed5f08707120",
+                    "palette5": "keep",
+                    "palette6": "keep",
+                    "palette7": "keep",
+                    "__collapse": true,
+                    "__comment": true
+                  },
+                  "id": "3412b65f-516d-4e5c-92ef-1619187004a6"
+                }
+              ]
+            },
+            "id": "055a0495-baca-4476-8e98-a145a0176f40"
+          }
+        ],
+        "false": []
+      },
+      "id": "67c4a883-6a93-46d2-9244-68f4de169da4"
+    },
+    {
+      "command": "EVENT_FADE_IN",
+      "args": {
+        "speed": "2",
+        "__collapse": true
+      },
+      "id": "107266e7-d211-4e81-b88d-7c92172774e2"
+    },
+    {
       "command": "EVENT_MUSIC_PLAY",
       "args": {
         "musicId": "520628ff-36d4-4f16-b2c6-f4f4dac6d538",
         "__collapse": true
       },
       "id": "7dd6206a-c75f-4520-ba18-1accc0a2ce60"
-    },
-    {
-      "command": "EVENT_FADE_IN",
-      "args": {
-        "speed": "2"
-      },
-      "id": "107266e7-d211-4e81-b88d-7c92172774e2"
-    },
-    {
-      "command": "EVENT_SWITCH",
-      "args": {
-        "variable": "14",
-        "choices": 4,
-        "__collapseCase0": false,
-        "__collapseCase1": false,
-        "__collapseCase2": false,
-        "__collapseCase3": false,
-        "__collapseCase4": false,
-        "__collapseCase5": false,
-        "__collapseCase6": false,
-        "__collapseCase7": false,
-        "__collapseCase8": false,
-        "__collapseCase9": false,
-        "__collapseCase10": false,
-        "__collapseCase11": false,
-        "__collapseCase12": false,
-        "__collapseCase13": false,
-        "__collapseCase14": false,
-        "__collapseCase15": false,
-        "__collapseElse": false,
-        "value0": {
-          "type": "number",
-          "value": 1
-        },
-        "value1": {
-          "type": "number",
-          "value": 2
-        },
-        "value2": {
-          "type": "number",
-          "value": 3
-        },
-        "value3": {
-          "type": "number",
-          "value": 4
-        },
-        "value4": {
-          "type": "number",
-          "value": 0
-        },
-        "__collapse": false
-      },
-      "children": {
-        "true0": [
-          {
-            "command": "EVENT_COMMENT",
-            "args": {
-              "text": "slime is orange",
-              "__collapse": true
-            },
-            "id": "41b7e4f8-a62e-40b4-ba44-47631bb28421"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_SPRITE",
-            "args": {
-              "palette0": "c91e0e1a-d369-4ad9-b2e6-874927180b9a",
-              "palette1": "8ade667d-a3b5-4626-85fc-86c05250fd88",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "85223784-5675-48a7-8094-ceed1a2c11e4",
-              "palette5": "c31c37c9-0240-433e-9356-82b6574ed833",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "15bf1bee-dad3-4d0b-931a-a344e9f48e63"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_BACKGROUND",
-            "args": {
-              "palette0": "keep",
-              "palette1": "20c88613-6d69-4d81-aa93-7cfc318856a9",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "c2e2ed51-fb82-4159-a325-843f2fd79e09",
-              "palette5": "keep",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "7a25c7f0-0467-495a-aab9-d06308b765fd"
-          }
-        ],
-        "true1": [
-          {
-            "command": "EVENT_COMMENT",
-            "args": {
-              "text": "slime is blue",
-              "__collapse": true
-            },
-            "id": "e426af76-ab23-49a7-85d8-0ce3316de2fd"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_SPRITE",
-            "args": {
-              "palette0": "8ade667d-a3b5-4626-85fc-86c05250fd88",
-              "palette1": "85223784-5675-48a7-8094-ceed1a2c11e4",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "c31c37c9-0240-433e-9356-82b6574ed833",
-              "palette5": "c91e0e1a-d369-4ad9-b2e6-874927180b9a",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "5da80c96-ea05-40b5-b88f-67c5bf39fcb3"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_BACKGROUND",
-            "args": {
-              "palette0": "keep",
-              "palette1": "9116cf8d-1883-4aa6-9d9b-d115c9bd9a99",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "d88e0c42-78c7-43d0-9e83-4945f4c62a51",
-              "palette5": "keep",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "ec1238b5-256b-4cdf-b371-1e40cd2863b1"
-          }
-        ],
-        "true2": [
-          {
-            "command": "EVENT_COMMENT",
-            "args": {
-              "text": "slime is pink",
-              "__collapse": true
-            },
-            "id": "63fa40b6-0eda-49ae-a089-0c670d3ce49b"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_SPRITE",
-            "args": {
-              "palette0": "85223784-5675-48a7-8094-ceed1a2c11e4",
-              "palette1": "c31c37c9-0240-433e-9356-82b6574ed833",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "c91e0e1a-d369-4ad9-b2e6-874927180b9a",
-              "palette5": "8ade667d-a3b5-4626-85fc-86c05250fd88",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "a0bb5b4e-5e88-4eba-8715-9323837e5365"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_BACKGROUND",
-            "args": {
-              "palette0": "keep",
-              "palette1": "94e0b001-5472-4550-a2c5-914652250e3f",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "f5c41391-9c3d-4d02-a556-8b812c6d6777",
-              "palette5": "keep",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "150a3bfc-71d7-4dbc-a85e-75abfdc8a785"
-          }
-        ],
-        "true3": [
-          {
-            "command": "EVENT_COMMENT",
-            "args": {
-              "text": "slime is gray",
-              "__collapse": true
-            },
-            "id": "1ac1d413-2d3a-49c9-b69e-fbcab4cb17ae"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_SPRITE",
-            "args": {
-              "palette0": "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01",
-              "palette1": "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01",
-              "palette5": "63fa6b3f-1047-42a5-8ea4-2bcb549b5c01",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "b59e86da-2aae-4b10-9d78-1b8a5511c5b7"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_BACKGROUND",
-            "args": {
-              "palette0": "keep",
-              "palette1": "60863fc5-b7a9-4258-86f5-c70f17a2e9ac",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "04e069b9-3d91-46f8-84a7-3f9c16d596de",
-              "palette5": "keep",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "6bacd21f-f466-4478-9934-2e72cb369a11"
-          }
-        ],
-        "true4": [],
-        "true5": [],
-        "true6": [],
-        "true7": [],
-        "true8": [],
-        "true9": [],
-        "true10": [],
-        "true11": [],
-        "true12": [],
-        "true13": [],
-        "true14": [],
-        "true15": [],
-        "false": [
-          {
-            "command": "EVENT_COMMENT",
-            "args": {
-              "text": "Default: bob is green, npc3 is pink\n\nLEFT OFF: color cycles are all messed up!!!!!"
-            },
-            "id": "357f4dce-4ab2-4771-9f05-ff19ebd8f328"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_SPRITE",
-            "args": {
-              "palette0": "c31c37c9-0240-433e-9356-82b6574ed833",
-              "palette1": "c91e0e1a-d369-4ad9-b2e6-874927180b9a",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "8ade667d-a3b5-4626-85fc-86c05250fd88",
-              "palette5": "85223784-5675-48a7-8094-ceed1a2c11e4",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "eb187e14-31bf-4b46-a710-0eadbfc0a9ef"
-          },
-          {
-            "command": "EVENT_PALETTE_SET_BACKGROUND",
-            "args": {
-              "palette0": "keep",
-              "palette1": "2967d44c-58d0-41bf-8825-088bc3110145",
-              "palette2": "keep",
-              "palette3": "keep",
-              "palette4": "5cefe850-cad0-43ee-8397-ed5f08707120",
-              "palette5": "keep",
-              "palette6": "keep",
-              "palette7": "keep",
-              "__collapse": true
-            },
-            "id": "3412b65f-516d-4e5c-92ef-1619187004a6"
-          }
-        ]
-      },
-      "id": "055a0495-baca-4476-8e98-a145a0176f40"
     }
   ],
   "playerHit1Script": [],
